@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<!-- CREATE page - empty form -->
+<main class="container mt-4">
+  <div class="row">
+    <div class="offset-md-3 col-md-6">
+      <h1>Log a workout</h1>
+      <%- include('_form', { workout: workout, errors: errors, types: types, intensities: intensities, submitLabel: 'Save Workout' }) %>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

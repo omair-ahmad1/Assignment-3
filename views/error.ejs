@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<main class="container mt-4">
+  <h1><%= message %></h1>
+  <h2><%= status %></h2>
+  <% if (error.stack) { %>
+    <!-- the stack trace only appears in development mode -->
+    <pre><%= error.stack %></pre>
+  <% } %>
+  <a href="/" class="btn btn-primary">Back to home</a>
+</main>
+
+<%- include('partials/footer') %>

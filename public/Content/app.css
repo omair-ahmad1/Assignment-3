@@ -1,0 +1,39 @@
+/* my own small custom CSS on top of Bootstrap - just light touches
+   (hover effects and spacing) so the site stays simple and close to the class example. */
+
+/* light grey page background so the white cards stand out */
+body { background-color: #f5f6f8; }
+
+/* navbar: blue line under it */
+.navbar-dark { border-bottom: 3px solid #0d6efd; }
+.navbar-dark .navbar-nav .nav-link { transition: color .15s ease; }
+.navbar-dark .navbar-nav .nav-link:hover { color: #fff; }
+.navbar-dark .navbar-nav .nav-link.active { font-weight: 600; border-bottom: 2px solid #0d6efd; }
+
+/* white header band at the top of the directory page */
+.page-header {
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1.5rem 0;
+  margin-bottom: 1.5rem;
+}
+.page-header h1 { margin: 0; font-size: 1.75rem; }
+
+/* cards: soft border */
+.card { border: 1px solid #e3e6ea; }
+
+/* directory table */
+.table thead th { white-space: nowrap; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+.table td, .table th { vertical-align: middle; }
+.table-hover > tbody > tr { transition: background-color .15s ease; }
+.notes-cell { max-width: 220px; }   /* long notes get cut off with ... */
+
+/* form spacing */
+.form-label { margin-top: .75rem; font-weight: 500; }
+
+/* buttons: small lift on hover */
+.btn { transition: transform .1s ease, box-shadow .1s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+
+/* footer links */
+footer a:hover { text-decoration: underline !important; }

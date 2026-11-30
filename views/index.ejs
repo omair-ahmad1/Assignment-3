@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<!-- splash page - a simple welcome block with links into the app -->
+<main class="container mt-4">
+  <div class="p-5 bg-light border rounded text-center">
+    <h1><i class="fa-solid fa-dumbbell"></i> Welcome to PulseLog</h1>
+    <p class="lead">A simple workout tracker. Log your workouts, review them, and keep your training organised.</p>
+    <a href="/workouts" class="btn btn-primary"><i class="fas fa-list"></i> View Workouts</a>
+    <a href="/workouts/add" class="btn btn-success"><i class="fas fa-plus-circle"></i> Add a Workout</a>
+
+    <!-- Totals pulled live from MongoDB -->
+    <% if (stats) { %>
+      <p class="mt-4 mb-0 text-muted">
+        <%= stats.count %> workouts logged &middot; <%= stats.minutes %> minutes &middot; <%= stats.calories %> calories
+      </p>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

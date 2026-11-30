@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<%
+  // badge colour for each workout type (any type not listed here gets grey)
+  const typeColors = {
+    Strength: 'bg-primary',
+    Cardio: 'bg-success',
+    HIIT: 'bg-danger',
+    Yoga: 'bg-info text-dark',
+    Flexibility: 'bg-secondary',
+    Sports: 'bg-warning text-dark',
+    Other: 'bg-dark'
+  };
+  // badge colour for each intensity level
+  const intensityColors = { Low: 'bg-success', Medium: 'bg-warning text-dark', High: 'bg-danger' };
+%>
+
+<!-- page header band: title, workout count and the Add button -->
+<div class="page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h1><i class="fa-solid fa-dumbbell"></i> <%= title %></h1>
+      <span class="text-muted"><%= totals.count %> workouts &middot; <%= totals.minutes %> minutes &middot; <%= totals.calories %> calories</span>
+    </div>
+    <a href="/workouts/add" class="btn btn-primary" role="button"><i class="fas fa-plus-circle"></i> Add a Workout</a>
+  </div>
+</div>
+
+<main class="container pb-4">
+
+  <!-- confirmation banner after add / edit / delete -->
+  <% if (statusMessage) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= statusMessage %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- search / filter / sort card -->
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <form method="get" action="/workouts" class="row g-2">
+        <div class="col-md-4">
+          <input type="search" class="form-control" name="q" placeholder="Search title or notes" value="<%= filters.q %>">
+        </div>
+        <div class="col-6 col-md-2">
+          <select class="form-select" name="type">
+            <option value="">All types</option>
+            <% types.forEach(function(t) { %>
+              <option value="<%= t %>" <%= filters.type === t ? 'selected' : '' %>><%= t %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select class="form-select" name="sort">
+            <option value="newest"   <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest first</option>
+            <option value="oldest"   <%= filters.sort === 'oldest' ? 'selected' : '' %>>Oldest first</option>
+            <option value="longest"  <%= filters.sort === 'longest' ? 'selected' : '' %>>Longest duration</option>
+            <option value="calories" <%= filters.sort === 'calories' ? 'selected' : '' %>>Most calories</option>
+          </select>
+        </div>
+        <div class="col-md-auto d-flex gap-2">
+          <button class="btn btn-dark text-nowrap" type="submit"><i class="fas fa-search"></i> Search</button>
+          <a href="/workouts" class="btn btn-outline-secondary text-nowrap">Reset</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- directory table -->
+  <% if (workouts.length === 0) { %>
+    <div class="card shadow-sm">
+      <div class="card-body text-center text-muted py-5">No workouts found.</div>
+    </div>
+  <% } else { %>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Title</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th class="text-center">Minutes</th>
+              <th class="text-center">Calories</th>
+              <th>Intensity</th>
+              <th>Notes</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% workouts.forEach(function(w) { %>
+              <tr>
+                <td class="fw-semibold"><%= w.title %></td>
+                <td><span class="badge <%= typeColors[w.type] || 'bg-secondary' %>"><%= w.type %></span></td>
+                <td class="text-nowrap"><%= formatDate(w.date) %></td>
+                <td class="text-center"><%= w.duration %></td>
+                <td class="text-center"><%= w.calories || '-' %></td>
+                <td><span class="badge <%= intensityColors[w.intensity] || 'bg-secondary' %>"><%= w.intensity %></span></td>
+                <td class="notes-cell text-truncate text-muted" title="<%= w.notes %>"><%= w.notes %></td>
+                <td class="text-end text-nowrap">
+                  <a href="/workouts/edit/<%= w._id %>" class="btn btn-outline-primary btn-sm"><i class="fas fa-pencil-alt"></i> Edit</a>
+                  <!-- opens the delete confirmation; public/Script/app.js fills in the id and title -->
+                  <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                          data-id="<%= w._id %>" data-title="<%= w.title %>">
+                    <i class="fas fa-trash-alt"></i> Delete</button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>
+</main>
+
+<!-- delete confirmation: nothing is removed until the user presses "Yes, delete" -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">Delete workout?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong id="deleteModalTitle">this workout</strong>? This cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Cancel</button>
+        <!-- the form action is set by app.js to /workouts/delete/<id> -->
+        <form method="post" id="deleteForm" action="#">
+          <button type="submit" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Yes, delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

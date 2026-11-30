@@ -1,0 +1,22 @@
+{
+  "name": "pulselog-workout-tracker",
+  "version": "1.0.0",
+  "description": "PulseLog - a workout tracker built with Node.js, Express, MongoDB/Mongoose and EJS",
+  "private": true,
+  "scripts": {
+    "start": "node ./servers.js",
+    "seed": "node ./seed.js"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "bootstrap": "^5.3.9",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^16.6.1",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "http-errors": "~1.6.3",
+    "mongoose": "^9.13.1",
+    "morgan": "~1.9.1"
+  }
+}

@@ -1,0 +1,72 @@
+<!--
+  this form is shared by add.ejs (Create) and edit.ejs (Update) so the fields are
+  written once. Each input shows the workout's current value, so the form keeps what the user typed
+  if validation fails.
+-->
+<% if (errors && errors.length) { %>
+  <div class="alert alert-danger" role="alert">
+    <strong><i class="fas fa-exclamation-triangle"></i> Please fix the following:</strong>
+    <ul class="mb-0 mt-1">
+      <% errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<!-- No action attribute: the form posts back to the URL it was loaded from -->
+<form method="post">
+  <div class="row g-3">
+    <div class="col-12">
+      <label for="titleField" class="form-label">Workout title</label>
+      <input type="text" class="form-control" id="titleField" name="title" maxlength="80"
+             placeholder="e.g. Upper Body Push Day" value="<%= workout.title || '' %>" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="typeField" class="form-label">Type</label>
+      <select class="form-select" id="typeField" name="type" required>
+        <option value="" disabled <%= workout.type ? '' : 'selected' %>>Choose a type...</option>
+        <% types.forEach(function(t) { %>
+          <option value="<%= t %>" <%= workout.type === t ? 'selected' : '' %>><%= t %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="dateField" class="form-label">Date</label>
+      <input type="date" class="form-control" id="dateField" name="date"
+             value="<%= inputDate(workout.date) %>" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="durationField" class="form-label">Duration (minutes)</label>
+      <input type="number" class="form-control" id="durationField" name="duration" min="1" max="600"
+             placeholder="45" value="<%= workout.duration || '' %>" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="caloriesField" class="form-label">Calories burned <span class="text-muted">(optional)</span></label>
+      <input type="number" class="form-control" id="caloriesField" name="calories" min="0" max="10000"
+             placeholder="350" value="<%= workout.calories || '' %>">
+    </div>
+
+    <div class="col-md-4">
+      <label for="intensityField" class="form-label">Intensity</label>
+      <select class="form-select" id="intensityField" name="intensity">
+        <% intensities.forEach(function(i) { %>
+          <option value="<%= i %>" <%= workout.intensity === i ? 'selected' : '' %>><%= i %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-12">
+      <label for="notesField" class="form-label">Notes <span class="text-muted">(optional)</span></label>
+      <textarea class="form-control" id="notesField" name="notes" rows="4" maxlength="500"
+                placeholder="Exercises, sets x reps, how it felt..."><%= workout.notes || '' %></textarea>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4">
+    <button class="btn btn-primary" type="submit"><i class="fas fa-edit"></i> <%= submitLabel %></button>
+    <a href="/workouts" class="btn btn-warning"><i class="fas fa-undo"></i> Cancel</a>
+  </div>
+</form>
